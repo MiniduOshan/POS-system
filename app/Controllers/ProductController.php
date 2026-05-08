@@ -26,15 +26,15 @@ class ProductController extends Controller {
             </a>
         </div>
 
-        <div class="sidebar-glass rounded-2xl border border-white/5 overflow-hidden">
-            <div class="p-6 border-b border-white/5 bg-white/5 flex flex-wrap gap-4 justify-between items-center">
+        <div class="glass-card overflow-hidden">
+            <div class="p-6 border-b border-black/5 dark:border-white/5 bg-white/5 flex flex-wrap gap-4 justify-between items-center">
                 <div class="relative w-full md:w-64">
                     <i data-lucide="search" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"></i>
-                    <input type="text" placeholder="Search products..." class="w-full bg-slate-900 border border-white/10 rounded-lg py-2 pl-10 pr-4 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/50">
+                    <input type="text" placeholder="Search products..." class="w-full rounded-lg py-2 pl-10 pr-4 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/50">
                 </div>
                 <div class="flex gap-2">
-                    <button class="p-2 bg-slate-800 rounded-lg hover:bg-slate-700 transition-colors"><i data-lucide="filter" class="w-4 h-4"></i></button>
-                    <button class="p-2 bg-slate-800 rounded-lg hover:bg-slate-700 transition-colors"><i data-lucide="download" class="w-4 h-4"></i></button>
+                    <button class="p-2 rounded-lg transition-colors" :class="darkMode ? 'bg-slate-800 hover:bg-slate-700' : 'bg-slate-200 hover:bg-slate-300'"><i data-lucide="filter" class="w-4 h-4"></i></button>
+                    <button class="p-2 rounded-lg transition-colors" :class="darkMode ? 'bg-slate-800 hover:bg-slate-700' : 'bg-slate-200 hover:bg-slate-300'"><i data-lucide="download" class="w-4 h-4"></i></button>
                 </div>
             </div>
             
@@ -112,19 +112,19 @@ class ProductController extends Controller {
                 <h1 class="text-2xl font-bold">Add New Product</h1>
             </div>
 
-            <div class="sidebar-glass p-8 rounded-2xl border border-white/5">
+            <div class="glass-card p-8">
                 <form class="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div class="space-y-2">
                         <label class="text-sm font-medium text-slate-400">Product Name *</label>
-                        <input type="text" placeholder="Enter product name" class="w-full bg-slate-900 border border-white/10 rounded-xl py-3 px-4 focus:outline-none focus:ring-2 focus:ring-blue-500/50">
+                        <input type="text" placeholder="Enter product name" class="w-full rounded-xl py-3 px-4 focus:outline-none focus:ring-2 focus:ring-blue-500/50">
                     </div>
                     <div class="space-y-2">
                         <label class="text-sm font-medium text-slate-400">Product Code *</label>
-                        <input type="text" placeholder="Enter product code" class="w-full bg-slate-900 border border-white/10 rounded-xl py-3 px-4 focus:outline-none focus:ring-2 focus:ring-blue-500/50">
+                        <input type="text" placeholder="Enter product code" class="w-full rounded-xl py-3 px-4 focus:outline-none focus:ring-2 focus:ring-blue-500/50">
                     </div>
                     <div class="space-y-2">
                         <label class="text-sm font-medium text-slate-400">Category *</label>
-                        <select class="w-full bg-slate-900 border border-white/10 rounded-xl py-3 px-4 focus:outline-none focus:ring-2 focus:ring-blue-500/50 appearance-none">
+                        <select class="w-full rounded-xl py-3 px-4 focus:outline-none focus:ring-2 focus:ring-blue-500/50 appearance-none">
                             <option>Select Category</option>
                             <option>Electronics</option>
                             <option>Furniture</option>
@@ -132,15 +132,15 @@ class ProductController extends Controller {
                     </div>
                     <div class="space-y-2">
                         <label class="text-sm font-medium text-slate-400">Product Cost *</label>
-                        <input type="number" step="0.01" placeholder="0.00" class="w-full bg-slate-900 border border-white/10 rounded-xl py-3 px-4 focus:outline-none focus:ring-2 focus:ring-blue-500/50">
+                        <input type="number" step="0.01" placeholder="0.00" class="w-full rounded-xl py-3 px-4 focus:outline-none focus:ring-2 focus:ring-blue-500/50">
                     </div>
                     <div class="space-y-2">
                         <label class="text-sm font-medium text-slate-400">Product Price *</label>
-                        <input type="number" step="0.01" placeholder="0.00" class="w-full bg-slate-900 border border-white/10 rounded-xl py-3 px-4 focus:outline-none focus:ring-2 focus:ring-blue-500/50">
+                        <input type="number" step="0.01" placeholder="0.00" class="w-full rounded-xl py-3 px-4 focus:outline-none focus:ring-2 focus:ring-blue-500/50">
                     </div>
                     <div class="space-y-2">
                         <label class="text-sm font-medium text-slate-400">Alert Quantity</label>
-                        <input type="number" value="10" class="w-full bg-slate-900 border border-white/10 rounded-xl py-3 px-4 focus:outline-none focus:ring-2 focus:ring-blue-500/50">
+                        <input type="number" value="10" class="w-full rounded-xl py-3 px-4 focus:outline-none focus:ring-2 focus:ring-blue-500/50">
                     </div>
                     
                     <div class="md:col-span-2 space-y-2">
@@ -154,11 +154,11 @@ class ProductController extends Controller {
 
                     <div class="md:col-span-2 space-y-2">
                         <label class="text-sm font-medium text-slate-400">Details</label>
-                        <textarea rows="4" placeholder="Enter product details..." class="w-full bg-slate-900 border border-white/10 rounded-xl py-3 px-4 focus:outline-none focus:ring-2 focus:ring-blue-500/50"></textarea>
+                        <textarea rows="4" placeholder="Enter product details..." class="w-full rounded-xl py-3 px-4 focus:outline-none focus:ring-2 focus:ring-blue-500/50"></textarea>
                     </div>
 
                     <div class="md:col-span-2 flex justify-end gap-3 mt-4">
-                        <button type="button" class="px-6 py-3 bg-white/5 hover:bg-white/10 text-white rounded-xl transition-all">Cancel</button>
+                        <button type="button" class="px-6 py-3 rounded-xl transition-all" :class="darkMode ? 'bg-white/5 hover:bg-white/10' : 'bg-slate-200 hover:bg-slate-300 text-slate-800'">Cancel</button>
                         <button type="submit" class="px-8 py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl transition-all shadow-lg shadow-blue-600/20">Save Product</button>
                     </div>
                 </form>

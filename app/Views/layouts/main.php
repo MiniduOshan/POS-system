@@ -21,8 +21,17 @@
         [x-cloak] { display: none !important; }
     </style>
 </head>
-<body class="overflow-hidden">
-    <div class="flex h-screen overflow-hidden bg-slate-950">
+<body class="overflow-hidden" 
+    x-data="{ 
+        darkMode: localStorage.getItem('theme') !== 'light',
+        toggleTheme() {
+            this.darkMode = !this.darkMode;
+            localStorage.setItem('theme', this.darkMode ? 'dark' : 'light');
+        }
+    }" 
+    :data-theme="darkMode ? 'dark' : 'light'">
+    
+    <div class="flex h-screen overflow-hidden" :class="darkMode ? 'bg-slate-950' : 'bg-slate-50'">
         <!-- Sidebar -->
         <?php include 'app/Views/layouts/sidebar.php'; ?>
 
@@ -38,15 +47,21 @@
                 </div>
                 
                 <div class="flex items-center gap-4">
-                    <button class="p-2 rounded-full bg-slate-800 hover:bg-slate-700 transition-colors">
+                    <!-- Theme Toggle -->
+                    <button @click="toggleTheme()" class="p-2 rounded-full transition-colors" :class="darkMode ? 'bg-slate-800 hover:bg-slate-700 text-amber-400' : 'bg-slate-200 hover:bg-slate-300 text-slate-700'">
+                        <i x-show="!darkMode" data-lucide="moon" class="w-5 h-5"></i>
+                        <i x-show="darkMode" data-lucide="sun" class="w-5 h-5"></i>
+                    </button>
+
+                    <button class="p-2 rounded-full transition-colors" :class="darkMode ? 'bg-slate-800 hover:bg-slate-700' : 'bg-slate-200 hover:bg-slate-300'">
                         <i data-lucide="bell" class="w-5 h-5"></i>
                     </button>
-                    <div class="flex items-center gap-3 pl-4 border-l border-slate-700">
+                    <div class="flex items-center gap-3 pl-4 border-l" :class="darkMode ? 'border-slate-700' : 'border-slate-300'">
                         <div class="text-right hidden sm:block">
                             <p class="text-sm font-medium">Admin User</p>
                             <p class="text-xs text-slate-400">Administrator</p>
                         </div>
-                        <div class="w-10 h-10 rounded-full bg-blue-600 flex items-center justify-center font-bold">
+                        <div class="w-10 h-10 rounded-full bg-blue-600 flex items-center justify-center font-bold text-white">
                             A
                         </div>
                     </div>

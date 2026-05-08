@@ -19,7 +19,7 @@ class DashboardController extends Controller {
         ob_start();
         ?>
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            <div class="sidebar-glass p-6 rounded-2xl border border-white/5">
+            <div class="glass-card p-6">
                 <div class="flex items-center justify-between mb-4">
                     <div class="p-3 bg-blue-500/10 rounded-xl">
                         <i data-lucide="dollar-sign" class="text-blue-500 w-6 h-6"></i>
@@ -30,7 +30,7 @@ class DashboardController extends Controller {
                 <p class="text-2xl font-bold mt-1">$<?php echo $stats['total_sales']; ?></p>
             </div>
 
-            <div class="sidebar-glass p-6 rounded-2xl border border-white/5">
+            <div class="glass-card p-6">
                 <div class="flex items-center justify-between mb-4">
                     <div class="p-3 bg-purple-500/10 rounded-xl">
                         <i data-lucide="shopping-bag" class="text-purple-500 w-6 h-6"></i>
@@ -41,7 +41,7 @@ class DashboardController extends Controller {
                 <p class="text-2xl font-bold mt-1"><?php echo $stats['total_orders']; ?></p>
             </div>
 
-            <div class="sidebar-glass p-6 rounded-2xl border border-white/5">
+            <div class="glass-card p-6">
                 <div class="flex items-center justify-between mb-4">
                     <div class="p-3 bg-orange-500/10 rounded-xl">
                         <i data-lucide="users" class="text-orange-500 w-6 h-6"></i>
@@ -52,7 +52,7 @@ class DashboardController extends Controller {
                 <p class="text-2xl font-bold mt-1"><?php echo $stats['new_customers']; ?></p>
             </div>
 
-            <div class="sidebar-glass p-6 rounded-2xl border border-white/5">
+            <div class="glass-card p-6">
                 <div class="flex items-center justify-between mb-4">
                     <div class="p-3 bg-pink-500/10 rounded-xl">
                         <i data-lucide="box" class="text-pink-500 w-6 h-6"></i>
@@ -65,8 +65,8 @@ class DashboardController extends Controller {
         </div>
 
         <!-- Recent Sales Table -->
-        <div class="mt-8 sidebar-glass rounded-2xl border border-white/5 overflow-hidden">
-            <div class="p-6 border-b border-white/5 flex justify-between items-center">
+        <div class="mt-8 glass-card overflow-hidden">
+            <div class="p-6 border-b border-black/5 dark:border-white/5 flex justify-between items-center">
                 <h3 class="font-bold text-lg">Recent Sales</h3>
                 <button class="text-blue-500 text-sm font-medium hover:underline">View All</button>
             </div>

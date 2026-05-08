@@ -7,12 +7,12 @@
 }" class="hidden md:flex flex-col w-64 h-full sidebar-glass shrink-0 transition-all duration-300">
     
     <!-- Logo Section -->
-    <div class="flex items-center justify-center h-20 px-6 border-b border-white/10">
+    <div class="flex items-center justify-center h-20 px-6 border-b border-white/10" :class="darkMode ? 'border-white/10' : 'border-black/5'">
         <div class="flex items-center gap-3">
             <div class="w-10 h-10 bg-blue-600 rounded-xl flex items-center justify-center shadow-lg shadow-blue-600/30">
                 <i data-lucide="layout-grid" class="text-white w-6 h-6"></i>
             </div>
-            <span class="text-xl font-bold tracking-tight text-white">POS<span class="text-blue-500">PRO</span></span>
+            <span class="text-xl font-bold tracking-tight" :class="darkMode ? 'text-white' : 'text-slate-900'">POS<span class="text-blue-500">PRO</span></span>
         </div>
     </div>
 
@@ -22,7 +22,7 @@
         <!-- Dashboard -->
         <a href="/POS-system/dashboard" class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 hover:bg-white/5 group">
             <i data-lucide="layout-dashboard" class="w-5 h-5 text-slate-400 group-hover:text-blue-400"></i>
-            <span class="font-medium text-slate-300 group-hover:text-white">Dashboard</span>
+            <span class="font-medium group-hover:text-white" :class="darkMode ? 'text-slate-300' : 'text-slate-700'">Dashboard</span>
         </a>
 
         <!-- Product -->
@@ -30,7 +30,7 @@
             <button @click="toggleMenu('product')" class="w-full flex items-center justify-between px-4 py-3 rounded-xl transition-all duration-200 hover:bg-white/5 group">
                 <div class="flex items-center gap-3">
                     <i data-lucide="package" class="w-5 h-5 text-slate-400 group-hover:text-blue-400"></i>
-                    <span class="font-medium text-slate-300 group-hover:text-white">Product</span>
+                    <span class="font-medium group-hover:text-white" :class="darkMode ? 'text-slate-300' : 'text-slate-700'">Product</span>
                 </div>
                 <i data-lucide="chevron-down" class="w-4 h-4 text-slate-500 transition-transform duration-200" :class="openMenu === 'product' ? 'rotate-180' : ''"></i>
             </button>
@@ -50,7 +50,7 @@
             <button @click="toggleMenu('purchase')" class="w-full flex items-center justify-between px-4 py-3 rounded-xl transition-all duration-200 hover:bg-white/5 group">
                 <div class="flex items-center gap-3">
                     <i data-lucide="shopping-cart" class="w-5 h-5 text-slate-400 group-hover:text-blue-400"></i>
-                    <span class="font-medium text-slate-300 group-hover:text-white">Purchase</span>
+                    <span class="font-medium group-hover:text-white" :class="darkMode ? 'text-slate-300' : 'text-slate-700'">Purchase</span>
                 </div>
                 <i data-lucide="chevron-down" class="w-4 h-4 text-slate-500 transition-transform duration-200" :class="openMenu === 'purchase' ? 'rotate-180' : ''"></i>
             </button>
@@ -66,7 +66,7 @@
             <button @click="toggleMenu('sale')" class="w-full flex items-center justify-between px-4 py-3 rounded-xl transition-all duration-200 hover:bg-white/5 group">
                 <div class="flex items-center gap-3">
                     <i data-lucide="banknote" class="w-5 h-5 text-slate-400 group-hover:text-blue-400"></i>
-                    <span class="font-medium text-slate-300 group-hover:text-white">Sale</span>
+                    <span class="font-medium group-hover:text-white" :class="darkMode ? 'text-slate-300' : 'text-slate-700'">Sale</span>
                 </div>
                 <i data-lucide="chevron-down" class="w-4 h-4 text-slate-500 transition-transform duration-200" :class="openMenu === 'sale' ? 'rotate-180' : ''"></i>
             </button>
@@ -87,7 +87,7 @@
             <button @click="toggleMenu('expense')" class="w-full flex items-center justify-between px-4 py-3 rounded-xl transition-all duration-200 hover:bg-white/5 group">
                 <div class="flex items-center gap-3">
                     <i data-lucide="wallet" class="w-5 h-5 text-slate-400 group-hover:text-blue-400"></i>
-                    <span class="font-medium text-slate-300 group-hover:text-white">Expense</span>
+                    <span class="font-medium group-hover:text-white" :class="darkMode ? 'text-slate-300' : 'text-slate-700'">Expense</span>
                 </div>
                 <i data-lucide="chevron-down" class="w-4 h-4 text-slate-500 transition-transform duration-200" :class="openMenu === 'expense' ? 'rotate-180' : ''"></i>
             </button>
@@ -103,7 +103,7 @@
             <button @click="toggleMenu('quotation')" class="w-full flex items-center justify-between px-4 py-3 rounded-xl transition-all duration-200 hover:bg-white/5 group">
                 <div class="flex items-center gap-3">
                     <i data-lucide="file-text" class="w-5 h-5 text-slate-400 group-hover:text-blue-400"></i>
-                    <span class="font-medium text-slate-300 group-hover:text-white">Quotation</span>
+                    <span class="font-medium group-hover:text-white" :class="darkMode ? 'text-slate-300' : 'text-slate-700'">Quotation</span>
                 </div>
                 <i data-lucide="chevron-down" class="w-4 h-4 text-slate-500 transition-transform duration-200" :class="openMenu === 'quotation' ? 'rotate-180' : ''"></i>
             </button>
@@ -118,7 +118,7 @@
             <button @click="toggleMenu('transfer')" class="w-full flex items-center justify-between px-4 py-3 rounded-xl transition-all duration-200 hover:bg-white/5 group">
                 <div class="flex items-center gap-3">
                     <i data-lucide="repeat" class="w-5 h-5 text-slate-400 group-hover:text-blue-400"></i>
-                    <span class="font-medium text-slate-300 group-hover:text-white">Transfer</span>
+                    <span class="font-medium group-hover:text-white" :class="darkMode ? 'text-slate-300' : 'text-slate-700'">Transfer</span>
                 </div>
                 <i data-lucide="chevron-down" class="w-4 h-4 text-slate-500 transition-transform duration-200" :class="openMenu === 'transfer' ? 'rotate-180' : ''"></i>
             </button>
@@ -134,7 +134,7 @@
             <button @click="toggleMenu('return')" class="w-full flex items-center justify-between px-4 py-3 rounded-xl transition-all duration-200 hover:bg-white/5 group">
                 <div class="flex items-center gap-3">
                     <i data-lucide="rotate-ccw" class="w-5 h-5 text-slate-400 group-hover:text-blue-400"></i>
-                    <span class="font-medium text-slate-300 group-hover:text-white">Return</span>
+                    <span class="font-medium group-hover:text-white" :class="darkMode ? 'text-slate-300' : 'text-slate-700'">Return</span>
                 </div>
                 <i data-lucide="chevron-down" class="w-4 h-4 text-slate-500 transition-transform duration-200" :class="openMenu === 'return' ? 'rotate-180' : ''"></i>
             </button>
@@ -149,7 +149,7 @@
             <button @click="toggleMenu('accounting')" class="w-full flex items-center justify-between px-4 py-3 rounded-xl transition-all duration-200 hover:bg-white/5 group">
                 <div class="flex items-center gap-3">
                     <i data-lucide="calculator" class="w-5 h-5 text-slate-400 group-hover:text-blue-400"></i>
-                    <span class="font-medium text-slate-300 group-hover:text-white">Accounting</span>
+                    <span class="font-medium group-hover:text-white" :class="darkMode ? 'text-slate-300' : 'text-slate-700'">Accounting</span>
                 </div>
                 <i data-lucide="chevron-down" class="w-4 h-4 text-slate-500 transition-transform duration-200" :class="openMenu === 'accounting' ? 'rotate-180' : ''"></i>
             </button>
@@ -167,7 +167,7 @@
             <button @click="toggleMenu('hrm')" class="w-full flex items-center justify-between px-4 py-3 rounded-xl transition-all duration-200 hover:bg-white/5 group">
                 <div class="flex items-center gap-3">
                     <i data-lucide="users" class="w-5 h-5 text-slate-400 group-hover:text-blue-400"></i>
-                    <span class="font-medium text-slate-300 group-hover:text-white">HRM</span>
+                    <span class="font-medium group-hover:text-white" :class="darkMode ? 'text-slate-300' : 'text-slate-700'">HRM</span>
                 </div>
                 <i data-lucide="chevron-down" class="w-4 h-4 text-slate-500 transition-transform duration-200" :class="openMenu === 'hrm' ? 'rotate-180' : ''"></i>
             </button>
@@ -185,7 +185,7 @@
             <button @click="toggleMenu('people')" class="w-full flex items-center justify-between px-4 py-3 rounded-xl transition-all duration-200 hover:bg-white/5 group">
                 <div class="flex items-center gap-3">
                     <i data-lucide="user-check" class="w-5 h-5 text-slate-400 group-hover:text-blue-400"></i>
-                    <span class="font-medium text-slate-300 group-hover:text-white">People</span>
+                    <span class="font-medium group-hover:text-white" :class="darkMode ? 'text-slate-300' : 'text-slate-700'">People</span>
                 </div>
                 <i data-lucide="chevron-down" class="w-4 h-4 text-slate-500 transition-transform duration-200" :class="openMenu === 'people' ? 'rotate-180' : ''"></i>
             </button>
@@ -202,7 +202,7 @@
             <button @click="toggleMenu('reports')" class="w-full flex items-center justify-between px-4 py-3 rounded-xl transition-all duration-200 hover:bg-white/5 group">
                 <div class="flex items-center gap-3">
                     <i data-lucide="pie-chart" class="w-5 h-5 text-slate-400 group-hover:text-blue-400"></i>
-                    <span class="font-medium text-slate-300 group-hover:text-white">Reports</span>
+                    <span class="font-medium group-hover:text-white" :class="darkMode ? 'text-slate-300' : 'text-slate-700'">Reports</span>
                 </div>
                 <i data-lucide="chevron-down" class="w-4 h-4 text-slate-500 transition-transform duration-200" :class="openMenu === 'reports' ? 'rotate-180' : ''"></i>
             </button>
@@ -220,7 +220,7 @@
             <button @click="toggleMenu('settings')" class="w-full flex items-center justify-between px-4 py-3 rounded-xl transition-all duration-200 hover:bg-white/5 group">
                 <div class="flex items-center gap-3">
                     <i data-lucide="settings" class="w-5 h-5 text-slate-400 group-hover:text-blue-400"></i>
-                    <span class="font-medium text-slate-300 group-hover:text-white">Settings</span>
+                    <span class="font-medium group-hover:text-white" :class="darkMode ? 'text-slate-300' : 'text-slate-700'">Settings</span>
                 </div>
                 <i data-lucide="chevron-down" class="w-4 h-4 text-slate-500 transition-transform duration-200" :class="openMenu === 'settings' ? 'rotate-180' : ''"></i>
             </button>
