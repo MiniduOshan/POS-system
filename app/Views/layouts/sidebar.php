@@ -38,10 +38,10 @@
                 <a href="/POS-system/category" class="block py-2 text-sm text-slate-400 hover:text-white transition-colors">Category</a>
                 <a href="/POS-system/products" class="block py-2 text-sm text-slate-400 hover:text-white transition-colors">Product List</a>
                 <a href="/POS-system/products/add" class="block py-2 text-sm text-slate-400 hover:text-white transition-colors">Add Product</a>
-                <a href="#" class="block py-2 text-sm text-slate-400 hover:text-white transition-colors">Print Barcode</a>
-                <a href="#" class="block py-2 text-sm text-slate-400 hover:text-white transition-colors">Adjustment List</a>
-                <a href="#" class="block py-2 text-sm text-slate-400 hover:text-white transition-colors">Add Adjustment</a>
-                <a href="#" class="block py-2 text-sm text-slate-400 hover:text-white transition-colors">Stock Count</a>
+                <a href="/POS-system/products/print-barcode" class="block py-2 text-sm text-slate-400 hover:text-white transition-colors">Print Barcode</a>
+                <a href="/POS-system/products/adjustments" class="block py-2 text-sm text-slate-400 hover:text-white transition-colors">Adjustment List</a>
+                <a href="/POS-system/products/adjustments/add" class="block py-2 text-sm text-slate-400 hover:text-white transition-colors">Add Adjustment</a>
+                <a href="/POS-system/products/stock-count" class="block py-2 text-sm text-slate-400 hover:text-white transition-colors">Stock Count</a>
             </div>
         </div>
 
@@ -72,7 +72,7 @@
             </button>
             <div x-show="openMenu === 'sale'" x-collapse class="pl-12 pr-4 py-2 space-y-1">
                 <a href="#" class="block py-2 text-sm text-slate-400 hover:text-white">Sale List</a>
-                <a href="#" class="block py-2 text-sm text-slate-400 hover:text-white text-blue-400 font-medium">POS</a>
+                <a href="#" class="block py-2 text-sm text-slate-400 hover:text-white">POS</a>
                 <a href="#" class="block py-2 text-sm text-slate-400 hover:text-white">Add Sale</a>
                 <a href="#" class="block py-2 text-sm text-slate-400 hover:text-white">Import Sale By CSV</a>
                 <a href="#" class="block py-2 text-sm text-slate-400 hover:text-white">Gift Card</a>
@@ -238,10 +238,10 @@
     </div>
 
     <!-- User Section Bottom -->
-    <div class="p-4 border-t border-white/10">
+    <div class="p-4 border-t border-white/10" :class="darkMode ? 'border-white/10' : 'border-black/5'">
         <button class="w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 hover:bg-red-500/10 group">
             <i data-lucide="log-out" class="w-5 h-5 text-slate-400 group-hover:text-red-400"></i>
-            <span class="font-medium text-slate-300 group-hover:text-red-400">Logout</span>
+            <span class="font-medium group-hover:text-red-400" :class="darkMode ? 'text-slate-300' : 'text-slate-700'">Logout</span>
         </button>
     </div>
 </div>

@@ -22,6 +22,10 @@ $router->add('/', 'DashboardController', 'index');
 $router->add('/dashboard', 'DashboardController', 'index');
 $router->add('/products', 'ProductController', 'index');
 $router->add('/products/add', 'ProductController', 'create');
+$router->add('/category', 'ProductController', 'index'); // For now
+$router->add('/products/print-barcode', 'ProductController', 'index');
+$router->add('/products/adjustments', 'ProductController', 'index');
+$router->add('/products/stock-count', 'ProductController', 'index');
 
 // Get the URL and Method
 $url = $_SERVER['REQUEST_URI'];
