@@ -1,0 +1,38 @@
+# PHP
+vendor/
+composer.lock
+.phpintel/
+.phpunit.result.cache
+StepDebugger.log
+
+# Database & Config (Sensitive Data)
+config/config.php
+*.sql
+*.sqlite
+
+# OS Files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs & Temp
+logs/
+*.log
+tmp/
+temp/
+
+# Uploads
+public/assets/uploads/
+uploads/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
